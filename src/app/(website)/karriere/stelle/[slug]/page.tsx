@@ -16,7 +16,7 @@ import {
     QUERY_ALL_CAREERS_DANGER_ONLY_FOR_STATIC_PARAMS,
     QUERY_ALL_PUBLIC_CAREERS
 } from "@/sanity/queries"
-import { Career, QUERY_ALL_CAREERS_DANGER_ONLY_FOR_STATIC_PARAMSResult } from "@/sanity/types"
+import { Career, QUERY_ALL_CAREERS_DANGER_ONLY_FOR_STATIC_PARAMS_RESULT } from "@/sanity/types"
 import { getCareerCategory } from "@/utils/careerCategory"
 import { mostRelatedCareers } from "@/utils/mostRelated"
 import { Metadata } from "next"
@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: CareerDetailProps): Promise<M
 
     return {
         openGraph: {
-            images: `/api/og?title=${career.title}`,
+            images: `/api/og?title=${encodeURIComponent(career.title ?? "")}`,
             type: "website",
             url: `https://www.team-one.de/karriere/stelle/${career.slug.current}`
         },
@@ -56,7 +56,7 @@ export async function generateMetadata({ params }: CareerDetailProps): Promise<M
 }
 
 export async function generateStaticParams() {
-    const allCareers: QUERY_ALL_CAREERS_DANGER_ONLY_FOR_STATIC_PARAMSResult = await client.fetch(
+    const allCareers: QUERY_ALL_CAREERS_DANGER_ONLY_FOR_STATIC_PARAMS_RESULT = await client.fetch(
         QUERY_ALL_CAREERS_DANGER_ONLY_FOR_STATIC_PARAMS
     )
 

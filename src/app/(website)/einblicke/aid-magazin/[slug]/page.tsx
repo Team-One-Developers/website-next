@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: AidArticlePageProps): Promise
         title: article.title,
         description: article.teaser,
         openGraph: {
-            images: `/api/og?title=${article.title}`,
+            images: `/api/og?title=${encodeURIComponent(article.title ?? "")}`,
             type: "article",
             url: `https://www.team-one.de/einblicke/aid-magazin/${slug}`
         },

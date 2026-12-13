@@ -2,11 +2,11 @@
 
 import ContentBlock from "@/components/layout/ContentBlock"
 import EventCard from "@/components/molecules/EventCard"
-import { QUERY_ALL_PUBLIC_BLOGSResult } from "@/sanity/types"
+import { QUERY_ALL_PUBLIC_BLOGS_RESULT } from "@/sanity/types"
 import cn from "@/utils/cn"
 import { useState } from "react"
 
-type BlogWithFormattedDate = QUERY_ALL_PUBLIC_BLOGSResult[number] & { formattedDate: string }
+type BlogWithFormattedDate = QUERY_ALL_PUBLIC_BLOGS_RESULT[number] & { formattedDate: string }
 
 interface BlogOverviewProps {
     blogs: BlogWithFormattedDate[]

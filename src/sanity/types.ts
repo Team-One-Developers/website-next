@@ -12,7 +12,16 @@
  * ---------------------------------------------------------------------------------
  */
 
-// Source: schema.json
+export declare const internalGroqTypeReferenceTo: unique symbol
+
+// Source: src/sanity/extract.json
+export type SanityImageAssetReference = {
+    _ref: string
+    _type: "reference"
+    _weak?: boolean
+    [internalGroqTypeReferenceTo]?: "sanity.imageAsset"
+}
+
 export type Leadcapture = {
     _id: string
     _type: "leadcapture"
@@ -24,12 +33,7 @@ export type Leadcapture = {
     path?: string
     description: string
     heroImage: {
-        asset?: {
-            _ref: string
-            _type: "reference"
-            _weak?: boolean
-            [internalGroqTypeReferenceTo]?: "sanity.imageAsset"
-        }
+        asset?: SanityImageAssetReference
         media?: unknown
         hotspot?: SanityImageHotspot
         crop?: SanityImageCrop
@@ -121,12 +125,7 @@ export type Career = {
               _key: string
           }
         | {
-              asset?: {
-                  _ref: string
-                  _type: "reference"
-                  _weak?: boolean
-                  [internalGroqTypeReferenceTo]?: "sanity.imageAsset"
-              }
+              asset?: SanityImageAssetReference
               media?: unknown
               hotspot?: SanityImageHotspot
               crop?: SanityImageCrop
@@ -141,6 +140,13 @@ export type Career = {
     link?: string
 }
 
+export type AuthorReference = {
+    _ref: string
+    _type: "reference"
+    _weak?: boolean
+    [internalGroqTypeReferenceTo]?: "author"
+}
+
 export type Blog = {
     _id: string
     _type: "blog"
@@ -150,12 +156,7 @@ export type Blog = {
     title: string
     slug?: Slug
     path?: string
-    author: {
-        _ref: string
-        _type: "reference"
-        _weak?: boolean
-        [internalGroqTypeReferenceTo]?: "author"
-    }
+    author: AuthorReference
     language: "Deutsch" | "Englisch"
     tags: Array<string>
     category: "SOFTWARE ENGINEERING" | "BUSINESS TECHNOLOGY" | "METHODOLOGY" | "NEWS" | "CULTURE" | "EXPERIENCE"
@@ -163,12 +164,7 @@ export type Blog = {
     descriptionLong: string
     date: string
     heroImage: {
-        asset?: {
-            _ref: string
-            _type: "reference"
-            _weak?: boolean
-            [internalGroqTypeReferenceTo]?: "sanity.imageAsset"
-        }
+        asset?: SanityImageAssetReference
         media?: unknown
         hotspot?: SanityImageHotspot
         crop?: SanityImageCrop
@@ -195,12 +191,7 @@ export type Blog = {
               _key: string
           }
         | {
-              asset?: {
-                  _ref: string
-                  _type: "reference"
-                  _weak?: boolean
-                  [internalGroqTypeReferenceTo]?: "sanity.imageAsset"
-              }
+              asset?: SanityImageAssetReference
               media?: unknown
               hotspot?: SanityImageHotspot
               crop?: SanityImageCrop
@@ -226,12 +217,7 @@ export type Author = {
     surname?: string
     position: string
     profileImg?: {
-        asset?: {
-            _ref: string
-            _type: "reference"
-            _weak?: boolean
-            [internalGroqTypeReferenceTo]?: "sanity.imageAsset"
-        }
+        asset?: SanityImageAssetReference
         media?: unknown
         hotspot?: SanityImageHotspot
         crop?: SanityImageCrop
@@ -255,6 +241,54 @@ export type Author = {
         _type: "block"
         _key: string
     }>
+}
+
+export type SanityReleaseMetadata = {
+    _type: "sanity.releaseMetadata"
+    title?: string
+    description?: string
+    releaseType: "asap" | "scheduled" | "undecided"
+    intendedPublishAt?: string
+    cardinality?: "many" | "one"
+}
+
+export type SystemRelease = {
+    _id: string
+    _type: "system.release"
+    _createdAt: string
+    _updatedAt: string
+    _rev: string
+    name?: string
+    state?:
+        "active" | "archiving" | "unarchiving" | "archived" | "published" | "publishing" | "scheduled" | "scheduling"
+    error?: {
+        message?: string
+    }
+    publishAt?: string
+    publishedAt?: string
+    metadata?: SanityReleaseMetadata
+    finalDocumentStates?: Array<{
+        id?: string
+        _key: string
+    }>
+    userId?: string
+}
+
+export type MediaFolderReference = {
+    _ref: string
+    _type: "reference"
+    _weak?: boolean
+    [internalGroqTypeReferenceTo]?: "media.folder"
+}
+
+export type MediaFolder = {
+    _id: string
+    _type: "media.folder"
+    _createdAt: string
+    _updatedAt: string
+    _rev: string
+    name?: string
+    parent?: MediaFolderReference
 }
 
 export type MediaTag = {
@@ -307,6 +341,7 @@ export type SanityImageMetadata = {
     palette?: SanityImagePalette
     lqip?: string
     blurHash?: string
+    thumbHash?: string
     hasAlpha?: boolean
     isOpaque?: boolean
 }
@@ -322,14 +357,14 @@ export type SanityFileAsset = {
     title?: string
     description?: string
     altText?: string
-    sha1hash?: string
-    extension?: string
-    mimeType?: string
-    size?: number
-    assetId?: string
+    sha1hash: string
+    extension: string
+    mimeType: string
+    size: number
+    assetId: string
     uploadId?: string
-    path?: string
-    url?: string
+    path: string
+    url: string
     source?: SanityAssetSourceData
 }
 
@@ -351,14 +386,14 @@ export type SanityImageAsset = {
     title?: string
     description?: string
     altText?: string
-    sha1hash?: string
-    extension?: string
-    mimeType?: string
-    size?: number
-    assetId?: string
+    sha1hash: string
+    extension: string
+    mimeType: string
+    size: number
+    assetId: string
     uploadId?: string
-    path?: string
-    url?: string
+    path: string
+    url: string
     metadata?: SanityImageMetadata
     source?: SanityAssetSourceData
 }
@@ -371,13 +406,19 @@ export type Geopoint = {
 }
 
 export type AllSanitySchemaTypes =
+    | SanityImageAssetReference
     | Leadcapture
     | SanityImageCrop
     | SanityImageHotspot
     | Slug
     | Career
+    | AuthorReference
     | Blog
     | Author
+    | SanityReleaseMetadata
+    | SystemRelease
+    | MediaFolderReference
+    | MediaFolder
     | MediaTag
     | Code
     | SanityImagePaletteSwatch
@@ -388,70 +429,11 @@ export type AllSanitySchemaTypes =
     | SanityAssetSourceData
     | SanityImageAsset
     | Geopoint
-export declare const internalGroqTypeReferenceTo: unique symbol
-// Source: ./src/sanity/queries.ts
+
+// Source: src/sanity/queries.ts
 // Variable: QUERY_ALL_CAREERS_DANGER_ONLY_FOR_STATIC_PARAMS
 // Query: *  [_type == 'career' && defined(slug) && defined(slug.current) && (    (division != null && !(division in [""])) ||    (inframotiveCategory != null && !(inframotiveCategory in [""]))  )]
-export type QUERY_ALL_CAREERS_DANGER_ONLY_FOR_STATIC_PARAMSResult = Array<{
-    _id: string
-    _type: "career"
-    _createdAt: string
-    _updatedAt: string
-    _rev: string
-    title: string
-    slug?: Slug
-    path?: string
-    description: string
-    location: "Stuttgart"
-    schedule: "Teilzeit" | "Vollzeit"
-    employmentType: "Festanstellung" | "Praktikum" | "Werkstudent"
-    business: "Inframotive" | "Team One"
-    division?: "AI & Data Analytics" | "Marketing" | "Operations" | "Software Engineering" | "Strategy & Transformation"
-    inframotiveCategory?: "Architecture" | "Diagnosis" | "Infrastructure general" | "Security" | "Update"
-    tags: Array<string>
-    date: string
-    content: Array<
-        | ({
-              _key: string
-          } & Code)
-        | {
-              children?: Array<{
-                  marks?: Array<string>
-                  text?: string
-                  _type: "span"
-                  _key: string
-              }>
-              style?: "blockquote" | "h4" | "h5" | "normal"
-              listItem?: "bullet" | "number"
-              markDefs?: Array<{
-                  href?: string
-                  _type: "link"
-                  _key: string
-              }>
-              level?: number
-              _type: "block"
-              _key: string
-          }
-        | {
-              asset?: {
-                  _ref: string
-                  _type: "reference"
-                  _weak?: boolean
-                  [internalGroqTypeReferenceTo]?: "sanity.imageAsset"
-              }
-              media?: unknown
-              hotspot?: SanityImageHotspot
-              crop?: SanityImageCrop
-              _type: "image"
-              _key: string
-          }
-    >
-    visibility: "Draft" | "Public"
-    link?: string
-}>
-// Variable: QUERY_ALL_PUBLIC_CAREERS
-// Query: *  [_type == 'career' && defined(slug) && defined(slug.current) && visibility == 'Public']
-export type QUERY_ALL_PUBLIC_CAREERSResult = Array<{
+export type QUERY_ALL_CAREERS_DANGER_ONLY_FOR_STATIC_PARAMS_RESULT = Array<{
     _id: string
     _type: "career"
     _createdAt: string
@@ -492,12 +474,63 @@ export type QUERY_ALL_PUBLIC_CAREERSResult = Array<{
               _key: string
           }
         | {
-              asset?: {
-                  _ref: string
-                  _type: "reference"
-                  _weak?: boolean
-                  [internalGroqTypeReferenceTo]?: "sanity.imageAsset"
-              }
+              asset?: SanityImageAssetReference
+              media?: unknown
+              hotspot?: SanityImageHotspot
+              crop?: SanityImageCrop
+              _type: "image"
+              _key: string
+          }
+    >
+    visibility: "Draft" | "Public"
+    link?: string
+}>
+
+// Source: src/sanity/queries.ts
+// Variable: QUERY_ALL_PUBLIC_CAREERS
+// Query: *  [_type == 'career' && defined(slug) && defined(slug.current) && visibility == 'Public']
+export type QUERY_ALL_PUBLIC_CAREERS_RESULT = Array<{
+    _id: string
+    _type: "career"
+    _createdAt: string
+    _updatedAt: string
+    _rev: string
+    title: string
+    slug: Slug
+    path?: string
+    description: string
+    location: "Stuttgart"
+    schedule: "Teilzeit" | "Vollzeit"
+    employmentType: "Festanstellung" | "Praktikum" | "Werkstudent"
+    business: "Inframotive" | "Team One"
+    division?: "AI & Data Analytics" | "Marketing" | "Operations" | "Software Engineering" | "Strategy & Transformation"
+    inframotiveCategory?: "Architecture" | "Diagnosis" | "Infrastructure general" | "Security" | "Update"
+    tags: Array<string>
+    date: string
+    content: Array<
+        | ({
+              _key: string
+          } & Code)
+        | {
+              children?: Array<{
+                  marks?: Array<string>
+                  text?: string
+                  _type: "span"
+                  _key: string
+              }>
+              style?: "blockquote" | "h4" | "h5" | "normal"
+              listItem?: "bullet" | "number"
+              markDefs?: Array<{
+                  href?: string
+                  _type: "link"
+                  _key: string
+              }>
+              level?: number
+              _type: "block"
+              _key: string
+          }
+        | {
+              asset?: SanityImageAssetReference
               media?: unknown
               hotspot?: SanityImageHotspot
               crop?: SanityImageCrop
@@ -508,9 +541,11 @@ export type QUERY_ALL_PUBLIC_CAREERSResult = Array<{
     visibility: "Public"
     link?: string
 }>
+
+// Source: src/sanity/queries.ts
 // Variable: QUERY_SPECIFIC_CAREER
 // Query: *  [_type == 'career' && slug.current == $slug][0]
-export type QUERY_SPECIFIC_CAREERResult = {
+export type QUERY_SPECIFIC_CAREER_RESULT = {
     _id: string
     _type: "career"
     _createdAt: string
@@ -551,12 +586,7 @@ export type QUERY_SPECIFIC_CAREERResult = {
               _key: string
           }
         | {
-              asset?: {
-                  _ref: string
-                  _type: "reference"
-                  _weak?: boolean
-                  [internalGroqTypeReferenceTo]?: "sanity.imageAsset"
-              }
+              asset?: SanityImageAssetReference
               media?: unknown
               hotspot?: SanityImageHotspot
               crop?: SanityImageCrop
@@ -567,9 +597,11 @@ export type QUERY_SPECIFIC_CAREERResult = {
     visibility: "Draft" | "Public"
     link?: string
 } | null
+
+// Source: src/sanity/queries.ts
 // Variable: QUERY_ALL_LEADCAPTURES_DANGER_ONLY_FOR_STATIC_PARAMS
 // Query: *  [_type == 'leadcapture' && defined(slug) && defined(slug.current)]  {    ...,    heroImage{      asset->    }  }
-export type QUERY_ALL_LEADCAPTURES_DANGER_ONLY_FOR_STATIC_PARAMSResult = Array<{
+export type QUERY_ALL_LEADCAPTURES_DANGER_ONLY_FOR_STATIC_PARAMS_RESULT = Array<{
     _id: string
     _type: "leadcapture"
     _createdAt: string
@@ -591,14 +623,14 @@ export type QUERY_ALL_LEADCAPTURES_DANGER_ONLY_FOR_STATIC_PARAMSResult = Array<{
             title?: string
             description?: string
             altText?: string
-            sha1hash?: string
-            extension?: string
-            mimeType?: string
-            size?: number
-            assetId?: string
+            sha1hash: string
+            extension: string
+            mimeType: string
+            size: number
+            assetId: string
             uploadId?: string
-            path?: string
-            url?: string
+            path: string
+            url: string
             metadata?: SanityImageMetadata
             source?: SanityAssetSourceData
         } | null
@@ -628,9 +660,11 @@ export type QUERY_ALL_LEADCAPTURES_DANGER_ONLY_FOR_STATIC_PARAMSResult = Array<{
     visibility: "Draft" | "Public"
     link?: string
 }>
+
+// Source: src/sanity/queries.ts
 // Variable: QUERY_ALL_BLOGS_DANGER_ONLY_FOR_STATIC_PARAMS
 // Query: *  [_type == 'blog' && defined(slug) && defined(slug.current)]  {    ...,    author->,    heroImage{      asset->    }  }
-export type QUERY_ALL_BLOGS_DANGER_ONLY_FOR_STATIC_PARAMSResult = Array<{
+export type QUERY_ALL_BLOGS_DANGER_ONLY_FOR_STATIC_PARAMS_RESULT = Array<{
     _id: string
     _type: "blog"
     _createdAt: string
@@ -649,12 +683,7 @@ export type QUERY_ALL_BLOGS_DANGER_ONLY_FOR_STATIC_PARAMSResult = Array<{
         surname?: string
         position: string
         profileImg?: {
-            asset?: {
-                _ref: string
-                _type: "reference"
-                _weak?: boolean
-                [internalGroqTypeReferenceTo]?: "sanity.imageAsset"
-            }
+            asset?: SanityImageAssetReference
             media?: unknown
             hotspot?: SanityImageHotspot
             crop?: SanityImageCrop
@@ -697,14 +726,14 @@ export type QUERY_ALL_BLOGS_DANGER_ONLY_FOR_STATIC_PARAMSResult = Array<{
             title?: string
             description?: string
             altText?: string
-            sha1hash?: string
-            extension?: string
-            mimeType?: string
-            size?: number
-            assetId?: string
+            sha1hash: string
+            extension: string
+            mimeType: string
+            size: number
+            assetId: string
             uploadId?: string
-            path?: string
-            url?: string
+            path: string
+            url: string
             metadata?: SanityImageMetadata
             source?: SanityAssetSourceData
         } | null
@@ -733,12 +762,7 @@ export type QUERY_ALL_BLOGS_DANGER_ONLY_FOR_STATIC_PARAMSResult = Array<{
               _key: string
           }
         | {
-              asset?: {
-                  _ref: string
-                  _type: "reference"
-                  _weak?: boolean
-                  [internalGroqTypeReferenceTo]?: "sanity.imageAsset"
-              }
+              asset?: SanityImageAssetReference
               media?: unknown
               hotspot?: SanityImageHotspot
               crop?: SanityImageCrop
@@ -750,9 +774,11 @@ export type QUERY_ALL_BLOGS_DANGER_ONLY_FOR_STATIC_PARAMSResult = Array<{
     visibility: "Draft" | "Public"
     link?: string
 }>
+
+// Source: src/sanity/queries.ts
 // Variable: QUERY_ALL_PUBLIC_BLOGS
 // Query: *  [_type == 'blog' && defined(slug) && defined(slug.current) && visibility == 'Public']  {    ...,    author->{      ...,      profileImg{        asset->      }    },    heroImage{      asset->    },  }
-export type QUERY_ALL_PUBLIC_BLOGSResult = Array<{
+export type QUERY_ALL_PUBLIC_BLOGS_RESULT = Array<{
     _id: string
     _type: "blog"
     _createdAt: string
@@ -782,14 +808,14 @@ export type QUERY_ALL_PUBLIC_BLOGSResult = Array<{
                 title?: string
                 description?: string
                 altText?: string
-                sha1hash?: string
-                extension?: string
-                mimeType?: string
-                size?: number
-                assetId?: string
+                sha1hash: string
+                extension: string
+                mimeType: string
+                size: number
+                assetId: string
                 uploadId?: string
-                path?: string
-                url?: string
+                path: string
+                url: string
                 metadata?: SanityImageMetadata
                 source?: SanityAssetSourceData
             } | null
@@ -831,14 +857,14 @@ export type QUERY_ALL_PUBLIC_BLOGSResult = Array<{
             title?: string
             description?: string
             altText?: string
-            sha1hash?: string
-            extension?: string
-            mimeType?: string
-            size?: number
-            assetId?: string
+            sha1hash: string
+            extension: string
+            mimeType: string
+            size: number
+            assetId: string
             uploadId?: string
-            path?: string
-            url?: string
+            path: string
+            url: string
             metadata?: SanityImageMetadata
             source?: SanityAssetSourceData
         } | null
@@ -867,12 +893,7 @@ export type QUERY_ALL_PUBLIC_BLOGSResult = Array<{
               _key: string
           }
         | {
-              asset?: {
-                  _ref: string
-                  _type: "reference"
-                  _weak?: boolean
-                  [internalGroqTypeReferenceTo]?: "sanity.imageAsset"
-              }
+              asset?: SanityImageAssetReference
               media?: unknown
               hotspot?: SanityImageHotspot
               crop?: SanityImageCrop
@@ -884,9 +905,11 @@ export type QUERY_ALL_PUBLIC_BLOGSResult = Array<{
     visibility: "Public"
     link?: string
 }>
+
+// Source: src/sanity/queries.ts
 // Variable: QUERY_NEWEST_BLOGS
 // Query: *  [_type == 'blog' && defined(slug) && defined(slug.current) && visibility == 'Public']  | order(_createdAt desc)[0...3]  {    ...,    heroImage{      asset->    },     }
-export type QUERY_NEWEST_BLOGSResult = Array<{
+export type QUERY_NEWEST_BLOGS_RESULT = Array<{
     _id: string
     _type: "blog"
     _createdAt: string
@@ -895,12 +918,7 @@ export type QUERY_NEWEST_BLOGSResult = Array<{
     title: string
     slug: Slug
     path?: string
-    author: {
-        _ref: string
-        _type: "reference"
-        _weak?: boolean
-        [internalGroqTypeReferenceTo]?: "author"
-    }
+    author: AuthorReference
     language: "Deutsch" | "Englisch"
     tags: Array<string>
     category: "BUSINESS TECHNOLOGY" | "CULTURE" | "EXPERIENCE" | "METHODOLOGY" | "NEWS" | "SOFTWARE ENGINEERING"
@@ -919,14 +937,14 @@ export type QUERY_NEWEST_BLOGSResult = Array<{
             title?: string
             description?: string
             altText?: string
-            sha1hash?: string
-            extension?: string
-            mimeType?: string
-            size?: number
-            assetId?: string
+            sha1hash: string
+            extension: string
+            mimeType: string
+            size: number
+            assetId: string
             uploadId?: string
-            path?: string
-            url?: string
+            path: string
+            url: string
             metadata?: SanityImageMetadata
             source?: SanityAssetSourceData
         } | null
@@ -955,12 +973,7 @@ export type QUERY_NEWEST_BLOGSResult = Array<{
               _key: string
           }
         | {
-              asset?: {
-                  _ref: string
-                  _type: "reference"
-                  _weak?: boolean
-                  [internalGroqTypeReferenceTo]?: "sanity.imageAsset"
-              }
+              asset?: SanityImageAssetReference
               media?: unknown
               hotspot?: SanityImageHotspot
               crop?: SanityImageCrop
@@ -972,9 +985,11 @@ export type QUERY_NEWEST_BLOGSResult = Array<{
     visibility: "Public"
     link?: string
 }>
+
+// Source: src/sanity/queries.ts
 // Variable: QUERY_SPECIFIC_BLOG
 // Query: *  [_type == 'blog' && slug.current == $slug][0]  {    ...,    author->{      ...,      profileImg{        asset->      }    },    heroImage{      asset->    },    content[]{      ...,      _type == "image" => {        ...,        asset->      }    }  }
-export type QUERY_SPECIFIC_BLOGResult = {
+export type QUERY_SPECIFIC_BLOG_RESULT = {
     _id: string
     _type: "blog"
     _createdAt: string
@@ -1004,14 +1019,14 @@ export type QUERY_SPECIFIC_BLOGResult = {
                 title?: string
                 description?: string
                 altText?: string
-                sha1hash?: string
-                extension?: string
-                mimeType?: string
-                size?: number
-                assetId?: string
+                sha1hash: string
+                extension: string
+                mimeType: string
+                size: number
+                assetId: string
                 uploadId?: string
-                path?: string
-                url?: string
+                path: string
+                url: string
                 metadata?: SanityImageMetadata
                 source?: SanityAssetSourceData
             } | null
@@ -1053,14 +1068,14 @@ export type QUERY_SPECIFIC_BLOGResult = {
             title?: string
             description?: string
             altText?: string
-            sha1hash?: string
-            extension?: string
-            mimeType?: string
-            size?: number
-            assetId?: string
+            sha1hash: string
+            extension: string
+            mimeType: string
+            size: number
+            assetId: string
             uploadId?: string
-            path?: string
-            url?: string
+            path: string
+            url: string
             metadata?: SanityImageMetadata
             source?: SanityAssetSourceData
         } | null
@@ -1105,14 +1120,14 @@ export type QUERY_SPECIFIC_BLOGResult = {
                   title?: string
                   description?: string
                   altText?: string
-                  sha1hash?: string
-                  extension?: string
-                  mimeType?: string
-                  size?: number
-                  assetId?: string
+                  sha1hash: string
+                  extension: string
+                  mimeType: string
+                  size: number
+                  assetId: string
                   uploadId?: string
-                  path?: string
-                  url?: string
+                  path: string
+                  url: string
                   metadata?: SanityImageMetadata
                   source?: SanityAssetSourceData
               } | null
@@ -1127,9 +1142,11 @@ export type QUERY_SPECIFIC_BLOGResult = {
     visibility: "Draft" | "Public"
     link?: string
 } | null
+
+// Source: src/sanity/queries.ts
 // Variable: QUERY_SPECIFIC_LEADCAPTURE
 // Query: *  [_type == 'leadcapture' && slug.current == $slug][0]  {    ...,    heroImage{      asset->    }  }
-export type QUERY_SPECIFIC_LEADCAPTUREResult = {
+export type QUERY_SPECIFIC_LEADCAPTURE_RESULT = {
     _id: string
     _type: "leadcapture"
     _createdAt: string
@@ -1151,14 +1168,14 @@ export type QUERY_SPECIFIC_LEADCAPTUREResult = {
             title?: string
             description?: string
             altText?: string
-            sha1hash?: string
-            extension?: string
-            mimeType?: string
-            size?: number
-            assetId?: string
+            sha1hash: string
+            extension: string
+            mimeType: string
+            size: number
+            assetId: string
             uploadId?: string
-            path?: string
-            url?: string
+            path: string
+            url: string
             metadata?: SanityImageMetadata
             source?: SanityAssetSourceData
         } | null
@@ -1190,17 +1207,20 @@ export type QUERY_SPECIFIC_LEADCAPTUREResult = {
 } | null
 
 // Query TypeMap
-import "@sanity/client"
-declare module "@sanity/client" {
+declare global {
     interface SanityQueries {
-        '*\n  [_type == \'career\' && defined(slug) && defined(slug.current) && (\n    (division != null && !(division in [""])) ||\n    (inframotiveCategory != null && !(inframotiveCategory in [""]))\n  )]\n': QUERY_ALL_CAREERS_DANGER_ONLY_FOR_STATIC_PARAMSResult
-        "*\n  [_type == 'career' && defined(slug) && defined(slug.current) && visibility == 'Public']\n": QUERY_ALL_PUBLIC_CAREERSResult
-        "*\n  [_type == 'career' && slug.current == $slug][0]\n": QUERY_SPECIFIC_CAREERResult
-        "*\n  [_type == 'leadcapture' && defined(slug) && defined(slug.current)]\n  {\n    ...,\n    heroImage{\n      asset->\n    }\n  }\n": QUERY_ALL_LEADCAPTURES_DANGER_ONLY_FOR_STATIC_PARAMSResult
-        "*\n  [_type == 'blog' && defined(slug) && defined(slug.current)]\n  {\n    ...,\n    author->,\n    heroImage{\n      asset->\n    }\n  }\n": QUERY_ALL_BLOGS_DANGER_ONLY_FOR_STATIC_PARAMSResult
-        "*\n  [_type == 'blog' && defined(slug) && defined(slug.current) && visibility == 'Public']\n  {\n    ...,\n    author->{\n      ...,\n      profileImg{\n        asset->\n      }\n    },\n    heroImage{\n      asset->\n    },\n  }\n": QUERY_ALL_PUBLIC_BLOGSResult
-        "*\n  [_type == 'blog' && defined(slug) && defined(slug.current) && visibility == 'Public']\n  | order(_createdAt desc)[0...3]\n  {\n    ...,\n    heroImage{\n      asset->\n    },\n   \n  }\n": QUERY_NEWEST_BLOGSResult
-        "*\n  [_type == 'blog' && slug.current == $slug][0]\n  {\n    ...,\n    author->{\n      ...,\n      profileImg{\n        asset->\n      }\n    },\n    heroImage{\n      asset->\n    },\n    content[]{\n      ...,\n      _type == \"image\" => {\n        ...,\n        asset->\n      }\n    }\n  }\n": QUERY_SPECIFIC_BLOGResult
-        "*\n  [_type == 'leadcapture' && slug.current == $slug][0]\n  {\n    ...,\n    heroImage{\n      asset->\n    }\n\n  }\n": QUERY_SPECIFIC_LEADCAPTUREResult
+        '*\n  [_type == \'career\' && defined(slug) && defined(slug.current) && (\n    (division != null && !(division in [""])) ||\n    (inframotiveCategory != null && !(inframotiveCategory in [""]))\n  )]\n': QUERY_ALL_CAREERS_DANGER_ONLY_FOR_STATIC_PARAMS_RESULT
+        "*\n  [_type == 'career' && defined(slug) && defined(slug.current) && visibility == 'Public']\n": QUERY_ALL_PUBLIC_CAREERS_RESULT
+        "*\n  [_type == 'career' && slug.current == $slug][0]\n": QUERY_SPECIFIC_CAREER_RESULT
+        "*\n  [_type == 'leadcapture' && defined(slug) && defined(slug.current)]\n  {\n    ...,\n    heroImage{\n      asset->\n    }\n  }\n": QUERY_ALL_LEADCAPTURES_DANGER_ONLY_FOR_STATIC_PARAMS_RESULT
+        "*\n  [_type == 'blog' && defined(slug) && defined(slug.current)]\n  {\n    ...,\n    author->,\n    heroImage{\n      asset->\n    }\n  }\n": QUERY_ALL_BLOGS_DANGER_ONLY_FOR_STATIC_PARAMS_RESULT
+        "*\n  [_type == 'blog' && defined(slug) && defined(slug.current) && visibility == 'Public']\n  {\n    ...,\n    author->{\n      ...,\n      profileImg{\n        asset->\n      }\n    },\n    heroImage{\n      asset->\n    },\n  }\n": QUERY_ALL_PUBLIC_BLOGS_RESULT
+        "*\n  [_type == 'blog' && defined(slug) && defined(slug.current) && visibility == 'Public']\n  | order(_createdAt desc)[0...3]\n  {\n    ...,\n    heroImage{\n      asset->\n    },\n   \n  }\n": QUERY_NEWEST_BLOGS_RESULT
+        "*\n  [_type == 'blog' && slug.current == $slug][0]\n  {\n    ...,\n    author->{\n      ...,\n      profileImg{\n        asset->\n      }\n    },\n    heroImage{\n      asset->\n    },\n    content[]{\n      ...,\n      _type == \"image\" => {\n        ...,\n        asset->\n      }\n    }\n  }\n": QUERY_SPECIFIC_BLOG_RESULT
+        "*\n  [_type == 'leadcapture' && slug.current == $slug][0]\n  {\n    ...,\n    heroImage{\n      asset->\n    }\n\n  }\n": QUERY_SPECIFIC_LEADCAPTURE_RESULT
     }
+}
+// Lets @sanity/client releases that predate the global registry read it too
+declare module "@sanity/client" {
+    interface SanityQueries extends globalThis.SanityQueries {}
 }

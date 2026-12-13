@@ -9,18 +9,18 @@ import ContactSection from "@/components/sections/ContactSection"
 import HeroGradientBackdrop from "@/components/sections/HeroGradientBackdrop"
 import ImageTeaser from "@/components/sections/ImageTeaser"
 import {
-    QUERY_ALL_BLOGS_DANGER_ONLY_FOR_STATIC_PARAMSResult,
-    QUERY_ALL_PUBLIC_BLOGSResult,
-    QUERY_SPECIFIC_BLOGResult
+    QUERY_ALL_BLOGS_DANGER_ONLY_FOR_STATIC_PARAMS_RESULT,
+    QUERY_ALL_PUBLIC_BLOGS_RESULT,
+    QUERY_SPECIFIC_BLOG_RESULT
 } from "@/sanity/types"
 import cn from "@/utils/cn"
 import { formatDate } from "@/utils/formatDate"
 import Link from "next/link"
 
 export interface BlogDetailPageProps {
-    blog: NonNullable<QUERY_SPECIFIC_BLOGResult>
+    blog: NonNullable<QUERY_SPECIFIC_BLOG_RESULT>
     highlightedContent: any[]
-    relatedBlogs: QUERY_ALL_BLOGS_DANGER_ONLY_FOR_STATIC_PARAMSResult | QUERY_ALL_PUBLIC_BLOGSResult
+    relatedBlogs: QUERY_ALL_BLOGS_DANGER_ONLY_FOR_STATIC_PARAMS_RESULT | QUERY_ALL_PUBLIC_BLOGS_RESULT
     className?: string
 }
 

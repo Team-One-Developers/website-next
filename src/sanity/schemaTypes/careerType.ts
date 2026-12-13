@@ -1,5 +1,5 @@
 import { BUSINESSES, DIVISIONS, INFRAMOTIVE_CATEGORIES } from "@/constants/divisions"
-import { CaseIcon } from "@sanity/icons"
+import { CaseIcon } from "@sanity/icons/Case"
 import { defineField, defineType } from "sanity"
 
 export const careerType = defineType({

@@ -1,7 +1,7 @@
 "use client"
 
 import cn from "@/utils/cn"
-import { SpinnerIcon } from "@sanity/icons"
+import { SpinnerIcon } from "@sanity/icons/Spinner"
 import { useHubspotForm } from "next-hubspot"
 
 export interface HubspotFormProps {

@@ -8,7 +8,7 @@ import {
     QUERY_ALL_PUBLIC_BLOGS,
     QUERY_SPECIFIC_BLOG
 } from "@/sanity/queries"
-import { QUERY_ALL_BLOGS_DANGER_ONLY_FOR_STATIC_PARAMSResult } from "@/sanity/types"
+import { QUERY_ALL_BLOGS_DANGER_ONLY_FOR_STATIC_PARAMS_RESULT } from "@/sanity/types"
 import { highlightCode } from "@/utils/codeStringToHighlightedHTML"
 import { mostRelatedBlogs } from "@/utils/mostRelated"
 import { Metadata } from "next"
@@ -52,7 +52,7 @@ export async function generateMetadata({ params }: BlogProps): Promise<Metadata>
 
     return {
         openGraph: {
-            images: `/api/og?title=${blog.title}`,
+            images: `/api/og?title=${encodeURIComponent(blog.title ?? "")}`,
             type: "article",
             url: `https://www.team-one.de/blog/${slug}`
         },
@@ -69,7 +69,7 @@ export async function generateMetadata({ params }: BlogProps): Promise<Metadata>
 }
 
 export async function generateStaticParams() {
-    const allBlogs: QUERY_ALL_BLOGS_DANGER_ONLY_FOR_STATIC_PARAMSResult = await client.fetch(
+    const allBlogs: QUERY_ALL_BLOGS_DANGER_ONLY_FOR_STATIC_PARAMS_RESULT = await client.fetch(
         QUERY_ALL_BLOGS_DANGER_ONLY_FOR_STATIC_PARAMS
     )
 

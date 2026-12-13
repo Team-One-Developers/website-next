@@ -1,11 +1,11 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import {
-    QUERY_ALL_BLOGS_DANGER_ONLY_FOR_STATIC_PARAMSResult,
-    QUERY_ALL_CAREERS_DANGER_ONLY_FOR_STATIC_PARAMSResult,
-    QUERY_ALL_PUBLIC_BLOGSResult,
-    QUERY_ALL_PUBLIC_CAREERSResult,
-    QUERY_SPECIFIC_BLOGResult,
-    QUERY_SPECIFIC_CAREERResult
+    QUERY_ALL_BLOGS_DANGER_ONLY_FOR_STATIC_PARAMS_RESULT,
+    QUERY_ALL_CAREERS_DANGER_ONLY_FOR_STATIC_PARAMS_RESULT,
+    QUERY_ALL_PUBLIC_BLOGS_RESULT,
+    QUERY_ALL_PUBLIC_CAREERS_RESULT,
+    QUERY_SPECIFIC_BLOG_RESULT,
+    QUERY_SPECIFIC_CAREER_RESULT
 } from "@/sanity/types"
 import { getCareerCategory } from "@/utils/careerCategory"
 import { intersection } from "lodash"
@@ -15,8 +15,8 @@ export const mostRelatedBlogs = ({
     currentItem,
     amount = 3
 }: {
-    allItems: QUERY_ALL_BLOGS_DANGER_ONLY_FOR_STATIC_PARAMSResult | QUERY_ALL_PUBLIC_BLOGSResult
-    currentItem: QUERY_SPECIFIC_BLOGResult
+    allItems: QUERY_ALL_BLOGS_DANGER_ONLY_FOR_STATIC_PARAMS_RESULT | QUERY_ALL_PUBLIC_BLOGS_RESULT
+    currentItem: QUERY_SPECIFIC_BLOG_RESULT
     amount?: number
 }) => {
     if (!currentItem || !allItems || !currentItem.slug?.current) return undefined
@@ -46,8 +46,8 @@ export const mostRelatedCareers = ({
     currentItem,
     amount = 3
 }: {
-    allItems: QUERY_ALL_CAREERS_DANGER_ONLY_FOR_STATIC_PARAMSResult | QUERY_ALL_PUBLIC_CAREERSResult
-    currentItem: QUERY_SPECIFIC_CAREERResult
+    allItems: QUERY_ALL_CAREERS_DANGER_ONLY_FOR_STATIC_PARAMS_RESULT | QUERY_ALL_PUBLIC_CAREERS_RESULT
+    currentItem: QUERY_SPECIFIC_CAREER_RESULT
     amount?: number
 }) => {
     if (!currentItem || !allItems || !currentItem.slug?.current) return undefined

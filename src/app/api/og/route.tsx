@@ -6,8 +6,10 @@ export const GET = async (request: Request) => {
     const { searchParams } = new URL(request.url)
 
     const blogTitle = searchParams.get("title") || ""
+    // Long titles get a smaller font so they fit in at most three lines
+    const titleFontSize = blogTitle.length > 70 ? 36 : blogTitle.length > 40 ? 42 : 48
 
-    const fontData = await fetch(new URL("../../../fonts/gt-era-display-regular.woff2", import.meta.url)).then((res) =>
+    const fontData = await fetch(new URL("../../../fonts/gt-era-display-regular.woff", import.meta.url)).then((res) =>
         res.arrayBuffer()
     )
 
@@ -21,10 +23,9 @@ export const GET = async (request: Request) => {
                 height: "100%",
                 display: "flex",
                 fontWeight: "900",
-                fontFamily: "SpaceGrotesk-Regular",
+                fontFamily: "GTEraDisplay",
                 justifyContent: "center",
-                flexDirection: "column",
-                paddingLeft: "72px"
+                flexDirection: "column"
             }}
         >
             {/* Blobby, blurred background image */}
@@ -107,7 +108,20 @@ export const GET = async (request: Request) => {
                 >
                     STRATEGISCH, DATENGETRIEBEN, UMSETZUNGSSTARK.
                 </p>
-                <p style={{ fontSize: 48, marginTop: "16px", color: "white" }}>{blogTitle}</p>
+                <p
+                    style={{
+                        fontSize: titleFontSize,
+                        lineHeight: 1.2,
+                        marginTop: "16px",
+                        marginBottom: "0px",
+                        maxWidth: "1040px",
+                        textAlign: "center",
+                        justifyContent: "center",
+                        color: "white"
+                    }}
+                >
+                    {blogTitle}
+                </p>
             </div>
         </div>,
         {

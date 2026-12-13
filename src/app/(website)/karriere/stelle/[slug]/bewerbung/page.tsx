@@ -6,7 +6,7 @@ import HeroGradientBackdrop from "@/components/sections/HeroGradientBackdrop"
 import { client } from "@/sanity/lib/client"
 import { getCareerBySlug } from "@/sanity/lib/getCareer"
 import { QUERY_ALL_CAREERS_DANGER_ONLY_FOR_STATIC_PARAMS } from "@/sanity/queries"
-import { QUERY_ALL_CAREERS_DANGER_ONLY_FOR_STATIC_PARAMSResult } from "@/sanity/types"
+import { QUERY_ALL_CAREERS_DANGER_ONLY_FOR_STATIC_PARAMS_RESULT } from "@/sanity/types"
 import { Metadata } from "next"
 import { notFound } from "next/navigation"
 
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: ApplicationPageProps): Promis
 }
 
 export async function generateStaticParams() {
-    const allCareers: QUERY_ALL_CAREERS_DANGER_ONLY_FOR_STATIC_PARAMSResult = await client.fetch(
+    const allCareers: QUERY_ALL_CAREERS_DANGER_ONLY_FOR_STATIC_PARAMS_RESULT = await client.fetch(
         QUERY_ALL_CAREERS_DANGER_ONLY_FOR_STATIC_PARAMS
     )
 

@@ -7,7 +7,7 @@ import LeadCaptureHero from "@/components/sections/LeadCaptureHero"
 import { organization } from "@/data/schemaOrg"
 import { client } from "@/sanity/lib/client"
 import { QUERY_ALL_LEADCAPTURES_DANGER_ONLY_FOR_STATIC_PARAMS, QUERY_SPECIFIC_LEADCAPTURE } from "@/sanity/queries"
-import { QUERY_ALL_LEADCAPTURES_DANGER_ONLY_FOR_STATIC_PARAMSResult } from "@/sanity/types"
+import { QUERY_ALL_LEADCAPTURES_DANGER_ONLY_FOR_STATIC_PARAMS_RESULT } from "@/sanity/types"
 import { Metadata } from "next"
 import { notFound } from "next/navigation"
 import type { WebPage, WithContext } from "schema-dts"
@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: LeadcaptureProps): Promise<Me
 
     return {
         openGraph: {
-            images: `/api/og?title=${leadcapture.title}`,
+            images: `/api/og?title=${encodeURIComponent(leadcapture.title ?? "")}`,
             type: "website",
             url: `https://www.team-one.de/${slug}`
         },
@@ -58,7 +58,7 @@ export async function generateMetadata({ params }: LeadcaptureProps): Promise<Me
 }
 
 export async function generateStaticParams() {
-    const allLeadCaptures: QUERY_ALL_LEADCAPTURES_DANGER_ONLY_FOR_STATIC_PARAMSResult = await client.fetch(
+    const allLeadCaptures: QUERY_ALL_LEADCAPTURES_DANGER_ONLY_FOR_STATIC_PARAMS_RESULT = await client.fetch(
         QUERY_ALL_LEADCAPTURES_DANGER_ONLY_FOR_STATIC_PARAMS
     )
 

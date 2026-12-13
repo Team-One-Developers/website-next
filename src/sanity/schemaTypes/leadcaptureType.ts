@@ -1,5 +1,5 @@
 import { combinations } from "@/components/sections/CTA"
-import { TextIcon } from "@sanity/icons"
+import { TextIcon } from "@sanity/icons/Text"
 import { defineArrayMember, defineField, defineType } from "sanity"
 
 export const leadcaptureType = defineType({

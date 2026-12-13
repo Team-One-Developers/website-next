@@ -7,7 +7,7 @@ const eslintConfig = defineConfig([
     ...nextVitals,
     ...nextTypeScriptConfig,
     prettierConfig,
-    globalIgnores(["**/*.d.ts", ".next/**", "out/**", "build/**", "next-env.d.ts"])
+    globalIgnores(["**/*.d.ts", ".next/**", "out/**", "build/**", "next-env.d.ts", "src/sanity/types.ts"])
 ])
 
 export default eslintConfig
