@@ -458,7 +458,7 @@ export type QUERY_ALL_PUBLIC_CAREERSResult = Array<{
     _updatedAt: string
     _rev: string
     title: string
-    slug?: Slug
+    slug: Slug
     path?: string
     description: string
     location: "Stuttgart"
@@ -505,7 +505,7 @@ export type QUERY_ALL_PUBLIC_CAREERSResult = Array<{
               _key: string
           }
     >
-    visibility: "Draft" | "Public"
+    visibility: "Public"
     link?: string
 }>
 // Variable: QUERY_SPECIFIC_CAREER
@@ -576,7 +576,7 @@ export type QUERY_ALL_LEADCAPTURES_DANGER_ONLY_FOR_STATIC_PARAMSResult = Array<{
     _updatedAt: string
     _rev: string
     title: string
-    slug?: Slug
+    slug: Slug
     path?: string
     description: string
     heroImage: {
@@ -637,7 +637,7 @@ export type QUERY_ALL_BLOGS_DANGER_ONLY_FOR_STATIC_PARAMSResult = Array<{
     _updatedAt: string
     _rev: string
     title: string
-    slug?: Slug
+    slug: Slug
     path?: string
     author: {
         _id: string
@@ -759,7 +759,7 @@ export type QUERY_ALL_PUBLIC_BLOGSResult = Array<{
     _updatedAt: string
     _rev: string
     title: string
-    slug?: Slug
+    slug: Slug
     path?: string
     author: {
         _id: string
@@ -881,7 +881,7 @@ export type QUERY_ALL_PUBLIC_BLOGSResult = Array<{
           }
     >
     cta: "BLOG" | "CAREER" | "CONTACT" | "NONE"
-    visibility: "Draft" | "Public"
+    visibility: "Public"
     link?: string
 }>
 // Variable: QUERY_NEWEST_BLOGS
@@ -893,7 +893,7 @@ export type QUERY_NEWEST_BLOGSResult = Array<{
     _updatedAt: string
     _rev: string
     title: string
-    slug?: Slug
+    slug: Slug
     path?: string
     author: {
         _ref: string
@@ -969,7 +969,7 @@ export type QUERY_NEWEST_BLOGSResult = Array<{
           }
     >
     cta: "BLOG" | "CAREER" | "CONTACT" | "NONE"
-    visibility: "Draft" | "Public"
+    visibility: "Public"
     link?: string
 }>
 // Variable: QUERY_SPECIFIC_BLOG
