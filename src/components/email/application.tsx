@@ -1,5 +1,5 @@
 import { emailContainer, emailHeading, emailMain, emailText } from "@/components/email/styles"
-import { Body, Container, Head, Html, Preview, Section, Text } from "@react-email/components"
+import { Body, Container, Head, Html, Preview, Section, Text } from "react-email"
 import * as React from "react"
 
 interface ApplicationEmailProps {

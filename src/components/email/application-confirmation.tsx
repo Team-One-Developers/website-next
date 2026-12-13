@@ -1,6 +1,6 @@
 import { APPLICATION_NEXT_STEPS } from "@/constants/application"
 import { emailContainer, emailFontFamily, emailHeading, emailMain, emailText } from "@/components/email/styles"
-import { Body, Container, Head, Html, Img, Preview, Section, Text } from "@react-email/components"
+import { Body, Container, Head, Html, Img, Preview, Section, Text } from "react-email"
 import * as React from "react"
 
 interface ApplicationConfirmationProps {
